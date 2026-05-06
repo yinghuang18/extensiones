@@ -43,6 +43,8 @@ public class BibliotecaController {
             bibliotecaVista.mostrarExcepcion("No se pudo registrar el prestamo del libro: " + e.getMessage());
         } catch (UsuarioNoExiste e) {
             bibliotecaVista.mostrarExcepcion("No se pudo registrar el prestamo del libro: " + e.getMessage());
+        } catch (LibroNoExiste e) {
+            bibliotecaVista.mostrarExcepcion("No se pudo registrar el prestamo del libro: " + e.getMessage());
         }
     }
 

@@ -59,7 +59,7 @@ public class Biblioteca {
         return null;
     }
 
-    public Prestamo registrarPrestamo(String idUsuario, String codigoLibro) throws LibroNoDisponible, UsuarioNoExiste{
+    public Prestamo registrarPrestamo(String idUsuario, String codigoLibro) throws LibroNoDisponible, UsuarioNoExiste, LibroNoExiste{
         Usuario usuario = buscarUsuarioPorId(idUsuario);
         if (usuario == null) {
             throw new UsuarioNoExiste("No existe un usuario registrado con el id " + idUsuario + ".");
@@ -67,7 +67,7 @@ public class Biblioteca {
 
         Libro libro = buscarLibroPorCodigo(codigoLibro);
         if (libro == null) {
-            throw new IllegalArgumentException("No existe un libro registrado con el codigo " + codigoLibro + ".");
+            throw new LibroNoExiste("No existe un libro registrado con el codigo " + codigoLibro + ".");
         }
         if (!libro.estaDisponible()) {
             throw new LibroNoDisponible("El libro con código " + codigoLibro + " no está disponible para prestamo");
