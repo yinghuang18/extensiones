@@ -40,4 +40,14 @@ public class Usuario {
     public String toString() {
         return "[" + id + "] " + nombre + " - " + correo;
     }
+
+    public boolean validarCorreo(String correo) {
+        if(correo.contains("@") && correo.contains(".")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
 }
