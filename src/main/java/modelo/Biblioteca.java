@@ -1,5 +1,6 @@
 package modelo;
-
+import modelo.LibroDuplicado;
+import modelo.UsuarioDuplicado;
 import java.util.ArrayList;
 
 public class Biblioteca {
