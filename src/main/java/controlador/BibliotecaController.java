@@ -36,7 +36,12 @@ public class BibliotecaController {
     }
 
     public void prestarLibro(String idUsuario, String codigoLibro) {
-        biblioteca.registrarPrestamo(idUsuario, codigoLibro);
+        try{
+            biblioteca.registrarPrestamo(idUsuario, codigoLibro);
+            bibliotecaVista.mostrarExitosamente("Prestamo registrado exitosamente");
+        } catch (LibroNoDisponible e) {
+            bibliotecaVista.mostrarExcepcion("No se pudo registrar el prestamo del libro: " + e.getMessage());
+        }
     }
 
     public void devolverLibro(String codigoLibro) {

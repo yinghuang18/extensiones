@@ -32,7 +32,7 @@ public class Libro {
 
     public void prestar() {
         if (!disponible) {
-            throw new IllegalStateException("El libro no esta disponible para prstamo.");
+            throw new IllegalStateException("El libro no esta disponible para prestamo.");
         }
 
         disponible = false;
