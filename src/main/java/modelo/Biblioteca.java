@@ -15,25 +15,25 @@ public class Biblioteca {
         this.prestamos = new ArrayList<>();
     }
 
-    public void agregarLibro(Libro libro) {
+    public void agregarLibro(Libro libro) throws LibroDuplicado{
         if (libro == null) {
             throw new IllegalArgumentException("El libro no puede ser nulo.");
         }
 
         if (buscarLibroPorCodigo(libro.getCodigo()) != null) {
-            throw new IllegalArgumentException("Ya existe un libro registrado con el codigo " + libro.getCodigo() + ".");
+            throw new LibroDuplicado("Ya existe un libro registrado con el codigo " + libro.getCodigo() + ".");
         }
 
         libros.add(libro);
     }
 
-    public void agregarUsuario(Usuario usuario) {
+    public void agregarUsuario(Usuario usuario) throws UsuarioDuplicado{
         if (usuario == null) {
             throw new IllegalArgumentException("El usuario no puede ser nulo.");
         }
 
         if (buscarUsuarioPorId(usuario.getId()) != null) {
-            throw new IllegalArgumentException("Ya existe un usuario registrado con el id " + usuario.getId() + ".");
+            throw new UsuarioDuplicado("Ya existe un usuario registrado con el id " + usuario.getId() + ".");
         }
 
         usuarios.add(usuario);
