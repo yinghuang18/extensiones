@@ -21,7 +21,7 @@ public class Usuario {
 
         this.id = id;
         this.nombre = nombre;
-        this.correo = correo;
+        guardarCorreo(correo);
     }
 
     public String getId() {
@@ -48,6 +48,12 @@ public class Usuario {
             return false;
         }
     }
-
+    public void guardarCorreo(String correo) {
+        if(validarCorreo(correo)) {
+            this.correo = correo;
+        } else {
+            throw new IllegalArgumentException("El correo no es valido.");
+        }
+    }
 
 }
