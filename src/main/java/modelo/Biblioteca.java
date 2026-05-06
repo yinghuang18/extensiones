@@ -59,10 +59,10 @@ public class Biblioteca {
         return null;
     }
 
-    public Prestamo registrarPrestamo(String idUsuario, String codigoLibro) throws LibroNoDisponible{
+    public Prestamo registrarPrestamo(String idUsuario, String codigoLibro) throws LibroNoDisponible, UsuarioNoExiste{
         Usuario usuario = buscarUsuarioPorId(idUsuario);
         if (usuario == null) {
-            throw new IllegalArgumentException("No existe un usuario registrado con el id " + idUsuario + ".");
+            throw new UsuarioNoExiste("No existe un usuario registrado con el id " + idUsuario + ".");
         }
 
         Libro libro = buscarLibroPorCodigo(codigoLibro);

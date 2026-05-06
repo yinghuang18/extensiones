@@ -41,6 +41,8 @@ public class BibliotecaController {
             bibliotecaVista.mostrarExitosamente("Prestamo registrado exitosamente");
         } catch (LibroNoDisponible e) {
             bibliotecaVista.mostrarExcepcion("No se pudo registrar el prestamo del libro: " + e.getMessage());
+        } catch (UsuarioNoExiste e) {
+            bibliotecaVista.mostrarExcepcion("No se pudo registrar el prestamo del libro: " + e.getMessage());
         }
     }
 
