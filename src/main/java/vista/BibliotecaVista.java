@@ -170,4 +170,12 @@ public class BibliotecaVista {
             }
         }
     }
+
+    public void mostrarExcepcion(String mensaje) {
+        System.out.println("Ocurrió un error: " + mensaje);
+    }
+
+    public void mostrarExitosamente(String mensaje) {
+        System.out.println(mensaje);
+    }
 }
