@@ -2,10 +2,7 @@ package controlador;
 
 import java.util.ArrayList;
 
-import modelo.Biblioteca;
-import modelo.Libro;
-import modelo.Prestamo;
-import modelo.Usuario;
+import modelo.*;
 
 public class BibliotecaController {
 
@@ -17,12 +14,20 @@ public class BibliotecaController {
 
     public void registrarLibro(String codigo, String titulo, String autor) {
         Libro libro = new Libro(codigo, titulo, autor);
-        biblioteca.agregarLibro(libro);
+        try {
+            biblioteca.agregarLibro(libro);
+        } catch (LibroDuplicado e) {
+            System.out.println("No se pudo registrar el libro: " + e.getMessage());
+        }
     }
 
     public void registrarUsuario(String id, String nombre, String correo) {
         Usuario usuario = new Usuario(id, nombre, correo);
-        biblioteca.agregarUsuario(usuario);
+        try {
+            biblioteca.agregarUsuario(usuario);
+        } catch (UsuarioDuplicado e) {
+            System.out.println("No se pudo registrar el usuario: " + e.getMessage());
+        }
     }
 
     public void prestarLibro(String idUsuario, String codigoLibro) {
