@@ -3,12 +3,15 @@ package controlador;
 import java.util.ArrayList;
 
 import modelo.*;
+import vista.BibliotecaVista;
 
 public class BibliotecaController {
 
     private Biblioteca biblioteca;
+    private BibliotecaVista bibliotecaVista;
 
     public BibliotecaController() {
+
         this.biblioteca = new Biblioteca();
     }
 
@@ -16,8 +19,9 @@ public class BibliotecaController {
         Libro libro = new Libro(codigo, titulo, autor);
         try {
             biblioteca.agregarLibro(libro);
+            bibliotecaVista.mostrarExitosamente("Libro registrado exitosamente: " + libro.getTitulo());
         } catch (LibroDuplicado e) {
-            System.out.println("No se pudo registrar el libro: " + e.getMessage());
+            bibliotecaVista.mostrarExcepcion("No se pudo registrar el libro: " + e.getMessage());
         }
     }
 
@@ -25,8 +29,9 @@ public class BibliotecaController {
         Usuario usuario = new Usuario(id, nombre, correo);
         try {
             biblioteca.agregarUsuario(usuario);
+            bibliotecaVista.mostrarExitosamente("Usuario registrado exitosamente: " + usuario.getNombre());
         } catch (UsuarioDuplicado e) {
-            System.out.println("No se pudo registrar el usuario: " + e.getMessage());
+            bibliotecaVista.mostrarExcepcion("No se pudo registrar el usuario: " + e.getMessage());
         }
     }
 
@@ -49,4 +54,8 @@ public class BibliotecaController {
     public ArrayList<Prestamo> obtenerPrestamosActivos() {
         return biblioteca.listarPrestamosActivos();
     }
+    public void setVista(BibliotecaVista vista) {
+        this.bibliotecaVista = vista;
+    }
+
 }
