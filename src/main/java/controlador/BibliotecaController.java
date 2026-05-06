@@ -49,7 +49,12 @@ public class BibliotecaController {
     }
 
     public void devolverLibro(String codigoLibro) {
-        biblioteca.devolverLibro(codigoLibro);
+        try {
+            biblioteca.devolverLibro(codigoLibro);
+            bibliotecaVista.mostrarExitosamente("Libro devuelto exitosamente");
+        } catch (PrestamoNoActivo e) {
+            bibliotecaVista.mostrarExcepcion("No se pudo devolver el libro: " + e.getMessage());
+        }
     }
 
     public ArrayList<Libro> obtenerLibros() {

@@ -79,11 +79,11 @@ public class Biblioteca {
         return prestamo;
     }
 
-    public void devolverLibro(String codigoLibro) {
+    public void devolverLibro(String codigoLibro) throws PrestamoNoActivo {
         Prestamo prestamoActivo = buscarPrestamoActivoPorCodigoLibro(codigoLibro);
 
         if (prestamoActivo == null) {
-            throw new IllegalArgumentException("No existe un prestamo activo para el libro con codigo " + codigoLibro + ".");
+            throw new PrestamoNoActivo("No existe un prestamo activo para el libro con codigo " + codigoLibro + ".");
         }
 
         prestamoActivo.finalizar();
